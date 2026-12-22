@@ -1,0 +1,23 @@
+class Solution:
+    def topKFrequent(self, nums: list[int], k: int) -> list[int]:
+        ans=[]
+        max_count = 1
+        nums.sort()
+
+        for i in range(len(nums)-1):
+            if nums[i] == nums[i+1]:
+                max_count += 1
+            else:
+                ans.append([max_count, nums[i]])
+                max_count = 1
+
+        ans.append([max_count, nums[-1]])
+        ans.sort(reverse=True)
+
+        result = []
+
+        for i in range(k):
+            result.append(ans[i][1])
+        return result
+
+
